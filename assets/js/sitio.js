@@ -58,7 +58,7 @@
       countTo($('#dias'), dias); $('#diasTxt').textContent = (dias === 1 ? 'día' : 'días') + ' para el cierre de inscripciones (' + txt + ')';
     } else if (CFG.ABIERTA_SIN_FECHA) {
       // Preinscripción abierta sin fecha de cierre definida: se mantienen los textos de "abierta"
-      $('#dias').textContent = '✓'; $('#diasTxt').textContent = 'Preinscripción 2027 abierta: anotate cuando quieras';
+      $('#dias').textContent = '$0'; $('#diasTxt').textContent = 'Sin costo de inscripción ni cursado';
     } else {
       if (frase) frase.textContent = 'Las inscripciones cerraron el ' + txt + '. Dejanos tu consulta para el próximo ciclo.';
       if (faq) faq.textContent = 'Cerraron el ' + txt + '. Dejanos tu consulta y te avisamos cuando abra el próximo ciclo.';
