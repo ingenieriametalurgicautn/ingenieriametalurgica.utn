@@ -51,9 +51,19 @@
     const fin = new Date(y, m - 1, d, 23, 59, 59);
     const dias = Math.ceil((fin - new Date()) / 86400000);
     const txt = d + ' de ' + meses[m - 1];
-    $('#cierreTxt').textContent = txt; $$('.cierre-inline').forEach(e => e.textContent = txt);
-    if (dias > 0) { countTo($('#dias'), dias); $('#diasTxt').textContent = (dias === 1 ? 'día' : 'días') + ' para el cierre de inscripciones (' + txt + ')'; }
-    else { $('#dias').textContent = '✓'; $('#diasTxt').textContent = 'Inscripciones cerradas. Dejanos tu consulta para el próximo ciclo.'; }
+    const frase = $('#cierreFrase'), faq = $('#cierreFaq');
+    if (dias > 0) {
+      if (frase) frase.innerHTML = 'Las inscripciones cierran el <b>' + txt + '</b>. Te acompañamos en cada paso.';
+      if (faq) faq.innerHTML = 'El <b>' + txt + '</b>. No lo dejes para último momento: preinscribite y te ayudamos con todo el trámite.';
+      countTo($('#dias'), dias); $('#diasTxt').textContent = (dias === 1 ? 'día' : 'días') + ' para el cierre de inscripciones (' + txt + ')';
+    } else if (CFG.ABIERTA_SIN_FECHA) {
+      // Preinscripción abierta sin fecha de cierre definida: se mantienen los textos de "abierta"
+      $('#dias').textContent = '✓'; $('#diasTxt').textContent = 'Preinscripción 2027 abierta: anotate cuando quieras';
+    } else {
+      if (frase) frase.textContent = 'Las inscripciones cerraron el ' + txt + '. Dejanos tu consulta para el próximo ciclo.';
+      if (faq) faq.textContent = 'Cerraron el ' + txt + '. Dejanos tu consulta y te avisamos cuando abra el próximo ciclo.';
+      $('#dias').textContent = '✓'; $('#diasTxt').textContent = 'Inscripciones cerradas. Dejanos tu consulta para el próximo ciclo.';
+    }
   }
   setCierre(CFG.CIERRE);
   imApi({ action: 'count' }, 15000).then(d => {
