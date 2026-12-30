@@ -1,0 +1,277 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src https://docs.google.com; base-uri 'self'; form-action 'none'">
+<title>Sumate a la app · Ingeniería Metalúrgica UTN FRC</title>
+<meta name="description" content="Docentes, investigadores, becarios y administración: dejanos tus datos y preparamos tu acceso a la app de Metalúrgica.">
+<meta property="og:title" content="Sumate a la app de Ingeniería Metalúrgica">
+<meta property="og:description" content="Dejanos tus datos y preparamos tu acceso. Son unos minutos.">
+<meta property="og:image" content="https://ingenieriametalurgicautn.github.io/ingenieriametalurgica.utn/assets/img/logo.jpg">
+<meta property="og:url" content="https://ingenieriametalurgicautn.github.io/ingenieriametalurgica.utn/sumate.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta name="theme-color" content="#001484">
+<link rel="icon" href="assets/img/logo-redondo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/estilos.css?v=5.1">
+<style>
+body{min-height:100vh;background:radial-gradient(circle at 0 0,rgba(255,37,102,.28),transparent 42%),radial-gradient(circle at 100% 100%,rgba(78,214,255,.24),transparent 45%),var(--navy)}
+.bar{height:6px;background:linear-gradient(90deg,var(--pink) 0 33.3%,var(--amber) 33.3% 66.6%,var(--cyan) 66.6%)}
+.topb{max-width:1160px;margin:0 auto;padding:14px 20px;display:flex;justify-content:space-between;align-items:center}
+.topb .web{font-weight:700;font-size:.9rem;color:var(--soft)}
+.su{max-width:1160px;margin:0 auto;padding:26px 20px 60px;display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;align-items:start}
+.side h1{font-weight:900;text-transform:uppercase;letter-spacing:-.03em;line-height:.98;font-size:clamp(2.3rem,4.9vw,3.9rem);margin-top:14px}
+.side .lead{margin-top:18px}
+.foto{margin-top:26px;display:grid;grid-template-columns:1.55fr 1fr;grid-template-rows:repeat(3,92px);gap:10px}
+.foto img{grid-row:1/4;width:100%;height:100%;object-fit:cover;border-radius:18px}
+.foto div{border-radius:18px;background:var(--c);color:var(--t,var(--navy));font-weight:900;text-transform:uppercase;font-size:.82rem;letter-spacing:.03em;line-height:1.15;display:flex;align-items:flex-end;padding:13px 14px}
+.form-card{padding:30px}
+.progress{margin-top:0}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.rol,.chip{position:relative;margin:0;cursor:pointer}
+.rol input,.chip input{position:absolute;opacity:0;width:100%;height:100%;inset:0;margin:0;cursor:pointer}
+.rol span{display:block;height:100%;border:2px solid var(--line);border-radius:16px;padding:14px 40px 14px 16px;transition:.15s;color:var(--navy);font-weight:800;font-size:1rem}
+.rol small{display:block;font-weight:600;color:var(--muted);font-size:.82rem;margin-top:3px;line-height:1.35}
+.rol span::after{content:"";position:absolute;right:13px;top:14px;width:22px;height:22px;border-radius:7px;border:2px solid var(--line);display:grid;place-items:center;font-size:.85rem;line-height:1}
+.rol input:checked+span{border-color:var(--navy);background:var(--light)}
+.rol input:checked+span::after{content:"✓";background:var(--pink);border-color:var(--pink);color:#fff}
+.rol input:focus-visible+span,.chip input:focus-visible+span{box-shadow:0 0 0 4px rgba(78,214,255,.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chip span{display:block;border:2px solid var(--line);border-radius:12px;padding:10px 16px;font-weight:700;color:var(--navy)}
+.chip input:checked+span{background:var(--navy);border-color:var(--navy);color:#fff}
+.bloque+.bloque{margin-top:26px;padding-top:12px;border-top:2px solid var(--line)}
+.mat{background:var(--light);border-radius:16px;padding:14px;margin-top:10px}
+.mat .quitar{border:0;background:none;color:#C4003A;font-weight:700;font-size:.88rem;padding:10px 0 0}
+.mas{margin-top:10px;border:2px dashed #B9C2F0;background:none;color:var(--navy);font-weight:800;border-radius:14px;padding:12px;width:100%}
+.q{margin-top:18px}
+.q>b{font-weight:800;font-size:.85rem;color:var(--navy)}
+.note{color:var(--muted);font-weight:600;font-size:.84rem;margin-top:6px}
+.campo{margin-top:14px}
+.done a.btn{margin-top:22px}
+.ferr a{color:inherit}
+.pie{text-align:center;color:var(--soft);font-weight:600;font-size:.85rem;padding:0 20px 30px}
+@media(max-width:900px){.su{grid-template-columns:1fr;gap:26px;padding-top:8px}.foto{grid-template-rows:64px;grid-template-columns:repeat(3,1fr);margin-top:20px}.foto img{display:none}.foto div{font-size:.72rem;padding:10px;border-radius:14px}}
+@media(max-width:520px){.form-card{padding:20px 16px;border-radius:22px}.roles{grid-template-columns:1fr}.pstep{font-size:.7rem;flex-direction:column;align-items:flex-start;gap:5px}.su,.topb{padding-left:14px;padding-right:14px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"></div>
+<div class="topb">
+  <a class="brand" href="index.html"><img src="assets/img/logo-redondo.png" alt=""><span>Ingeniería<br>Metalúrgica</span></a>
+  <a class="web" href="index.html">Ir a la web</a>
+</div>
+
+<main class="su">
+  <section class="side">
+    <p class="eyebrow"><i class="dot pink"></i> UTN · Facultad Regional Córdoba</p>
+    <h1>Metalúrgica tiene <span class="hl">su propia app.</span> Sumate.</h1>
+    <p class="lead">Dejanos tus datos y preparamos tu acceso, para que al entrar encuentres <b>directamente lo tuyo</b>.</p>
+    <div class="foto">
+      <img src="assets/img/fundicion.jpg" alt="Estudiantes trabajando en una práctica de fundición">
+      <div style="--c:var(--pink);--t:#fff">Tus clases</div>
+      <div style="--c:var(--amber)">Los laboratorios</div>
+      <div style="--c:var(--cyan)">Proyectos y becas</div>
+    </div>
+  </section>
+
+  <section class="form-card">
+    <form id="f" novalidate>
+      <div class="progress" aria-hidden="true">
+        <div class="pstep on"><span>1</span>Vos</div>
+        <div class="pstep"><span>2</span>Tu rol</div>
+        <div class="pstep"><span>3</span>Lo tuyo</div>
+        <div class="pstep"><span>4</span>Listo</div>
+      </div>
+
+      <fieldset class="fstep on">
+        <legend tabindex="-1">Contanos quién sos</legend>
+        <label class="campo">Nombre y apellido
+          <input id="nombre" autocomplete="name" maxlength="120"></label>
+        <label class="campo">Cuenta de Gmail
+          <input id="mail" type="email" inputmode="email" autocomplete="email" placeholder="nombre@gmail.com" aria-describedby="nMail"></label>
+        <p class="note" id="nMail">Con esta cuenta de Google vas a entrar a la app. Revisala bien.</p>
+        <label class="campo">WhatsApp
+          <input id="wa" type="tel" inputmode="tel" autocomplete="tel" placeholder="351 1234567" aria-describedby="nWa"></label>
+        <p class="note" id="nWa">Con código de área, sin 0 ni 15.</p>
+      </fieldset>
+
+      <fieldset class="fstep">
+        <legend tabindex="-1">¿Qué hacés en Metalúrgica?</legend>
+        <p class="hint">Marcá todo lo que corresponda.</p>
+        <div class="roles" id="roles">
+          <label class="rol"><input type="checkbox" value="Docente"><span>Docente<small>Doy clases en la carrera</small></span></label>
+          <label class="rol"><input type="checkbox" value="Investigador/a"><span>Investigador/a<small>Participo en proyectos</small></span></label>
+          <label class="rol"><input type="checkbox" value="Becario/a"><span>Becario/a<small>Tengo una beca</small></span></label>
+          <label class="rol"><input type="checkbox" value="Administración"><span>Administración<small>Trabajo en el departamento</small></span></label>
+          <label class="rol"><input type="checkbox" value="Dirección"><span>Dirección<small>Conduzco el departamento</small></span></label>
+          <label class="rol"><input type="checkbox" value="Otro" id="rOtro"><span>Otro<small>Te preguntamos cuál</small></span></label>
+        </div>
+        <label class="campo" id="cOtro" hidden>¿Cuál es tu rol?
+          <input id="otro" maxlength="120"></label>
+      </fieldset>
+
+      <fieldset class="fstep">
+        <legend tabindex="-1">Preparemos lo tuyo</legend>
+        <div class="bloque" id="bDoc">
+          <p class="hint">Tus materias ya van a estar cargadas cuando entres.</p>
+          <div id="mats"></div>
+          <button type="button" class="mas" id="mas">+ Agregar otra materia</button>
+          <div class="q" role="radiogroup" aria-labelledby="qLab"><b id="qLab">¿Usás laboratorio para tus clases?</b>
+            <div class="chips" id="lab">
+              <label class="chip"><input type="radio" name="lab" value="Sí"><span>Sí</span></label>
+              <label class="chip"><input type="radio" name="lab" value="A veces"><span>A veces</span></label>
+              <label class="chip"><input type="radio" name="lab" value="No"><span>No</span></label>
+            </div></div>
+        </div>
+        <div class="bloque" id="bInv">
+          <div class="q" role="group" aria-labelledby="qFun"><b id="qFun">Tu función en el proyecto o la beca</b>
+            <div class="chips" id="fun">
+              <label class="chip"><input type="checkbox" value="Director/a o codirector/a"><span>Director/a o codirector/a</span></label>
+              <label class="chip"><input type="checkbox" value="Investigador/a"><span>Investigador/a</span></label>
+              <label class="chip"><input type="checkbox" value="Becario/a"><span>Becario/a</span></label>
+            </div></div>
+          <label class="campo">Nombre del proyecto o de la beca
+            <textarea id="proy" rows="2" maxlength="1000" placeholder="Si son varios, uno por renglón"></textarea></label>
+          <label class="campo">Laboratorio o espacio donde trabajás <span class="opt">(opcional)</span>
+            <input id="espacio" maxlength="200"></label>
+          <label class="campo" id="cBeca">¿Quién dirige tu beca y cuántas horas semanales son? <span class="opt">(opcional)</span>
+            <input id="beca" maxlength="250"></label>
+        </div>
+      </fieldset>
+
+      <fieldset class="fstep">
+        <legend tabindex="-1">Una última cosa</legend>
+        <label class="campo">¿Qué te gustaría que la app te simplifique? <span class="opt">(opcional)</span>
+          <textarea id="idea" rows="4" maxlength="2000" placeholder="Todas las ideas sirven"></textarea></label>
+        <label class="check"><input type="checkbox" id="ok"><span>Acepto que el departamento use estos datos para gestionar mi acceso a la app y contactarme por ese tema.</span></label>
+        <p class="note">El departamento confirma cada rol antes de habilitar el acceso.</p>
+      </fieldset>
+
+      <p class="ferr" id="err" role="alert"></p>
+      <div class="factions">
+        <button type="button" class="btn btn-ghost-dark" id="ant" hidden>Volver</button>
+        <button type="submit" class="btn btn-pink btn-lg" id="sig">Siguiente</button>
+      </div>
+    </form>
+
+    <div class="done" id="fin" hidden>
+      <div class="done-badge" aria-hidden="true">✓</div>
+      <h3 tabindex="-1" id="finT">¡Gracias por sumarte!</h3>
+      <p>Recibimos tus datos. Te avisamos por mail o WhatsApp cuando tu acceso esté listo.</p>
+      <p>¡Que tengas un muy feliz 2027!</p>
+      <a class="btn btn-pink" href="index.html">Conocer la web</a>
+    </div>
+  </section>
+</main>
+<p class="pie">Departamento de Ingeniería Metalúrgica · UTN FRC · <a href="privacidad.html">Política de privacidad</a></p>
+
+<script>
+/* Guarda en el formulario de Google "Acceso a la app de Ingeniería Metalúrgica" (planilla "Accesos app Metalúrgica (respuestas)").
+   Si se cambian preguntas u opciones en Google, hay que actualizar los números entry.* y los textos de acá. */
+(function(){
+  var FORM='https://docs.google.com/forms/d/e/1FAIpQLSeCv2gt0pBJ2ty4J-ymylRELUXVReoCrwfTz53smCfTnf9_Lg/';
+  var ACEPTA='Acepto que el departamento use estos datos para gestionar mi acceso a la app y contactarme por ese tema';
+  var $=function(i){return document.getElementById(i)}, pasos=[].slice.call(document.querySelectorAll('.fstep')), barra=document.querySelectorAll('.pstep'), n=0;
+  var marcados=function(id){return [].map.call($(id).querySelectorAll('input:checked'),function(x){return x.value})};
+  var tiene=function(r){return marcados('roles').indexOf(r)>-1};
+  var docente=function(){return tiene('Docente')}, investiga=function(){return tiene('Investigador/a')||tiene('Becario/a')};
+  var tel=function(){return $('wa').value.replace(/\D/g,'')};
+
+  function materia(){
+    var d=document.createElement('div'); d.className='mat';
+    d.innerHTML='<div class="grid2"><label class="span2">Materia<input class="m" maxlength="150"></label>'+
+      '<label>Año y comisión<input class="c" maxlength="80" placeholder="2.º año, comisión 1"></label>'+
+      '<label>Días y horarios<input class="h" maxlength="120" placeholder="Martes de 18 a 21"></label></div>';
+    if($('mats').children.length){
+      var q=document.createElement('button'); q.type='button'; q.className='quitar'; q.textContent='Quitar esta materia';
+      q.onclick=function(){d.remove();$('mas').focus()}; d.appendChild(q);
+    }
+    $('mats').appendChild(d); return d;
+  }
+  materia();
+  $('mas').onclick=function(){materia().querySelector('.m').focus()};
+  $('rOtro').onchange=function(){$('cOtro').hidden=!this.checked; if(this.checked)$('otro').focus()};
+  $('roles').addEventListener('change',function(e){
+    [].forEach.call($('fun').querySelectorAll('input'),function(x){ if(x.value===e.target.value) x.checked=e.target.checked });
+  });
+
+  function falla(msg,el){ $('err').textContent=msg; if(el){el.classList.add('invalid');el.focus()} return false }
+  function valida(){
+    $('err').textContent=''; [].forEach.call(document.querySelectorAll('.invalid'),function(x){x.classList.remove('invalid')});
+    if(n===0){
+      if($('nombre').value.trim().length<3) return falla('Escribí tu nombre y apellido.',$('nombre'));
+      if(!/^[^\s@,;]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}$/.test($('mail').value.trim())) return falla('Revisá el mail: tiene que ser como nombre@gmail.com.',$('mail'));
+      if(!/^\d{10,13}$/.test(tel())) return falla('Revisá el WhatsApp: son 10 números con el código de área.',$('wa'));
+    }
+    if(n===1){
+      if(!marcados('roles').length) return falla('Marcá al menos un rol.');
+      if($('rOtro').checked&&!$('otro').value.trim()) return falla('Contanos cuál es tu rol.',$('otro'));
+    }
+    if(n===2){
+      if(docente()){
+        var v=[].filter.call(document.querySelectorAll('.mat .m'),function(x){return !x.value.trim()})[0];
+        if(v) return falla('Escribí el nombre de la materia.',v);
+        if(!marcados('lab').length) return falla('Contanos si usás laboratorio para tus clases.');
+      }
+      if(investiga()){
+        if(!marcados('fun').length) return falla('Marcá tu función en el proyecto o la beca.');
+        if(!$('proy').value.trim()) return falla('Escribí el nombre del proyecto o de la beca.',$('proy'));
+      }
+    }
+    if(n===3&&!$('ok').checked) return falla('Para enviar tus datos necesitamos que aceptes su uso.',$('ok'));
+    return true;
+  }
+  function ir(k){
+    n=k;
+    pasos.forEach(function(p,i){p.classList.toggle('on',i===k)});
+    [].forEach.call(barra,function(p,i){p.classList.toggle('on',i===k);p.classList.toggle('ok',i<k)});
+    $('bDoc').hidden=!docente(); $('bInv').hidden=!investiga(); $('cBeca').hidden=!tiene('Becario/a');
+    $('ant').hidden=k===0; $('sig').textContent=k===3?'Enviar mis datos':'Siguiente'; $('err').textContent='';
+    pasos[k].querySelector('legend').focus({preventScroll:true});
+    var y=document.querySelector('.form-card').getBoundingClientRect().top; if(y<0||y>200) window.scrollBy({top:y-14});
+  }
+  function datos(){
+    var d=new URLSearchParams(), a=function(k,v){d.append('entry.'+k,v)}, hist=[0];
+    a(1034039608,$('nombre').value.trim()); a(583284925,$('mail').value.trim()); a(1548476415,tel());
+    marcados('roles').forEach(function(r){ a(1988594792,r==='Otro'?'__other_option__':r) });
+    if($('rOtro').checked) d.append('entry.1988594792.other_option_response',$('otro').value.trim());
+    a(1609427173,docente()?'Sí':'No');
+    if(docente()){
+      hist.push(1);
+      a(295797430,[].map.call(document.querySelectorAll('.mat'),function(m){
+        return ['.m','.c','.h'].map(function(c){return m.querySelector(c).value.trim()}).filter(Boolean).join(' | ')}).join('\n'));
+      a(736666619,marcados('lab')[0]);
+    }
+    hist.push(2); a(1866251900,investiga()?'Sí':'No');
+    if(investiga()){
+      hist.push(3);
+      marcados('fun').forEach(function(x){a(618408611,x)});
+      a(25646482,$('proy').value.trim()); a(151559420,$('espacio').value.trim());
+      a(1704147008,tiene('Becario/a')?$('beca').value.trim():'');
+    }
+    hist.push(4); a(1178464789,$('idea').value.trim()); a(1013399383,ACEPTA);
+    d.append('fvv','1'); d.append('pageHistory',hist.join(','));
+    return d;
+  }
+  $('ant').onclick=function(){ ir(n===3&&!docente()&&!investiga()?1:n-1) };
+  $('f').onsubmit=function(e){
+    e.preventDefault(); if($('sig').disabled||!valida()) return;
+    if(n<3) return ir(n===1&&!docente()&&!investiga()?3:n+1);
+    $('sig').disabled=true; $('sig').textContent='Enviando…';
+    fetch(FORM+'formResponse',{method:'POST',mode:'no-cors',body:datos()}).then(function(){
+      $('f').hidden=true; $('fin').hidden=false; $('finT').focus();
+    }).catch(function(){
+      $('sig').disabled=false; $('sig').textContent='Enviar mis datos';
+      $('err').innerHTML='No pudimos enviar tus datos. Revisá tu conexión y probá de nuevo, o <a href="'+FORM+'viewform">completalos en Google</a>.';
+    });
+  };
+})();
+</script>
+</body>
+</html>
